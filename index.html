@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>SG MORNING BOARD</title>
+    <style>
+      :root {
+        --bg: #081a52;
+        --onbg: #ffffff;
+        --onbg-soft: #dbe6ff;
+        --panel: #1d39b8;
+        --panel-2: #2a4cd0;
+        --dq-hi: #3a63f2;
+        --dq-mid: #2242c4;
+        --dq-lo: #12247e;
+        --ink: #ffffff;
+        --ink-soft: #dbe6ff;
+        --gold: #ffd83d;
+        --gold-bright: #ffe873;
+        --line: #ffffff;
+        --good: #7dffb0;
+        --warn: #ffb37a;
+        --shadow: 0 6px 0 rgba(2, 6, 30, .45), 0 14px 28px rgba(0, 0, 0, .35);
+      }
+      :root[data-theme="dark"] {
+        --bg: #050f36;
+        --onbg: #ffffff;
+        --onbg-soft: #ccd9ff;
+        --panel: #16297c;
+        --panel-2: #1e3aa0;
+        --dq-hi: #2a4cd0;
+        --dq-mid: #1a32a2;
+        --dq-lo: #0c1a5c;
+        --ink: #ffffff;
+        --ink-soft: #ccd9ff;
+        --gold: #ffd83d;
+        --gold-bright: #ffe873;
+        --line: #ffffff;
+        --good: #7dffb0;
+        --warn: #ffb37a;
+        --shadow: 0 6px 0 rgba(0, 2, 16, .55), 0 14px 28px rgba(0, 0, 0, .5);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: linear-gradient(180deg, #0d2680 0%, var(--bg) 45%, #040c2c 100%);
+        background-attachment: fixed;
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
+        font-size: 21px;
+        line-height: 1.5;
+        -webkit-text-size-adjust: 100%;
+      }
+      button, a.door { min-height: 56px; }
+      .wrap {
+        max-width: none;
+        width: 100%;
+        margin: 0 auto;
+        padding: 18px 22px 26px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      .board-area { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+
+      /* ---------- Header ---------- */
+      header.top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 8px 16px;
+        border-bottom: 3px solid #ffffff;
+        box-shadow: 0 5px 0 -2px var(--gold);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .brand-block { min-width: 240px; }
+      .brand {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: .14em;
+        color: #ffffff;
+        text-transform: uppercase;
+      }
+      .tagline {
+        font-size: 21px;
+        font-style: italic;
+        color: var(--onbg-soft);
+        margin-top: 4px;
+      }
+      .head-actions {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .updated { font-size: 18px; color: var(--onbg-soft); text-align: right; }
+      .updated strong { color: var(--onbg); }
+      .refresh-btn, .custom-btn {
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: 800;
+        padding: 12px 22px;
+        cursor: pointer;
+      }
+      .refresh-btn { background: linear-gradient(180deg, #ffe873 0%, var(--gold) 55%, #e6a817 100%); color: #231a02; border: 3px solid #ffffff; min-width: 120px; box-shadow: 0 4px 0 rgba(2, 6, 30, .45); }
+      .custom-btn { background: linear-gradient(180deg, var(--dq-hi) 0%, var(--dq-mid) 55%, var(--dq-lo) 100%); color: #ffffff; border: 3px solid #ffffff; box-shadow: inset 0 0 0 2px var(--dq-lo), inset 0 0 0 4px #ffffff, 0 4px 0 rgba(2, 6, 30, .45); }
+      .refresh-btn:active, .custom-btn:active { transform: translateY(2px); }
+      .refresh-btn:disabled { opacity: .55; }
+
+      /* ---------- SAFEWAY GUARDIAN front door ---------- */
+      .guardian-door {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        text-decoration: none;
+        background: linear-gradient(180deg, #ffe873 0%, var(--gold) 55%, #e6a817 100%);
+        color: #231a02;
+        border: 3px solid #ffffff;
+        border-radius: 12px;
+        box-shadow: inset 0 0 0 3px #b57f06, inset 0 0 0 6px #ffffff, var(--shadow);
+        padding: 20px 26px;
+        margin-bottom: 18px;
+        min-height: 96px;
+      }
+      .guardian-door:active { transform: translateY(2px); }
+      .guardian-door .gd-shield { flex: none; width: 64px; height: 74px; }
+      .guardian-door .gd-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .guardian-door .gd-name {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        line-height: 1.1;
+        text-shadow: 1px 1px 0 rgba(255, 255, 255, .45);
+      }
+      .guardian-door .gd-name-ja { font-size: 21px; font-weight: 800; line-height: 1.25; }
+      .guardian-door .gd-sub { font-size: 20px; font-weight: 600; line-height: 1.3; margin-top: 4px; }
+      .guardian-door .gd-arrow { margin-left: auto; flex: none; font-size: 34px; font-weight: 800; line-height: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .guardian-door:active { transform: none; }
+      }
+
+      /* ---------- Customize panel ---------- */
+      .custom-panel {
+        background: linear-gradient(180deg, var(--dq-hi) 0%, var(--dq-mid) 55%, var(--dq-lo) 100%);
+        border: 3px solid #ffffff;
+        border-radius: 12px;
+        box-shadow: inset 0 0 0 3px var(--dq-lo), inset 0 0 0 6px #ffffff, var(--shadow);
+        padding: 24px 26px;
+        margin-bottom: 18px;
+      }
+      .custom-panel[hidden] { display: none; }
+      .custom-panel h2 {
+        margin: 0 0 4px;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--gold);
+        text-shadow: 2px 2px 0 rgba(2, 6, 30, .55);
+      }
+      .custom-panel .sub { font-size: 18px; color: var(--ink-soft); margin-bottom: 14px; }
+      .cgrid { display: grid; grid-template-columns: 1fr; gap: 16px 28px; }
+      @media (min-width: 800px) { .cgrid { grid-template-columns: 1fr 1fr; } }
+      .cfield label.flabel {
+        display: block;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+      .cfield input[type="text"], .cfield select, .cfield textarea {
+        width: 100%;
+        font-size: 20px;
+        font-family: inherit;
+        color: var(--ink);
+        background: rgba(3, 8, 38, .55);
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        padding: 10px 12px;
+        min-height: 52px;
+      }
+      .cfield textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+      .time-row { display: flex; gap: 12px; }
+      .time-row .tf { flex: 1; }
+      .time-row input[type="time"] {
+        width: 100%;
+        font-size: 20px;
+        font-family: inherit;
+        color: var(--ink);
+        background: rgba(3, 8, 38, .55);
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        padding: 8px 10px;
+        min-height: 52px;
+      }
+      .time-row .tf span { display: block; font-size: 14px; color: var(--ink-soft); margin-bottom: 4px; font-weight: 700; }
+      .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(3, 8, 38, .45);
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 19px;
+        font-weight: 700;
+        cursor: pointer;
+        min-height: 52px;
+      }
+      .toggle input { width: 26px; height: 26px; accent-color: var(--gold); flex: none; }
+      .theme-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .theme-opt {
+        flex: 1;
+        min-width: 90px;
+        text-align: center;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        padding: 10px 6px;
+        font-size: 19px;
+        font-weight: 800;
+        cursor: pointer;
+        background: rgba(3, 8, 38, .45);
+        min-height: 52px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .theme-opt input { position: absolute; opacity: 0; pointer-events: none; }
+      .theme-opt.sel { border-color: var(--gold); background: rgba(3, 8, 38, .75); color: var(--gold); }
+      .cactions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .save-btn {
+        background: linear-gradient(180deg, #ffe873 0%, var(--gold) 55%, #e6a817 100%); color: #231a02; border: 3px solid #ffffff;
+        border-radius: 10px; font-size: 21px; font-weight: 800;
+        padding: 12px 28px; cursor: pointer; min-height: 56px;
+        box-shadow: 0 4px 0 rgba(2, 6, 30, .45);
+      }
+      .reset-btn, .close-btn {
+        background: rgba(3, 8, 38, .45); color: var(--ink);
+        border: 2px solid #ffffff; border-radius: 10px;
+        font-size: 19px; font-weight: 700; padding: 12px 20px;
+        cursor: pointer; min-height: 56px;
+      }
+
+      /* ---------- Board grid ---------- */
+      .grid { display: grid; grid-template-columns: 1fr; gap: 18px; flex: 1 1 auto; grid-auto-rows: 1fr; }
+      @media (min-width: 900px) {
+        .grid {
+          grid-template-columns: 1.05fr 1.15fr 1fr;
+          grid-template-rows: 1fr 1fr 1fr;
+          grid-template-areas:
+            "clock weather news"
+            "work  weather news"
+            "work  quake   bp";
+          align-items: stretch;
+        }
+        .card-clock { grid-area: clock; }
+        .card-work { grid-area: work; }
+        .card-weather { grid-area: weather; }
+        .card-news { grid-area: news; }
+        .card-quake { grid-area: quake; }
+        .card-bp { grid-area: bp; }
+      }
+      .card {
+        background: linear-gradient(180deg, var(--dq-hi) 0%, var(--dq-mid) 55%, var(--dq-lo) 100%);
+        border: 3px solid #ffffff;
+        border-radius: 12px;
+        box-shadow: inset 0 0 0 3px var(--dq-lo), inset 0 0 0 6px #ffffff, var(--shadow);
+        padding: 28px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        min-height: 220px;
+      }
+      .card[hidden] { display: none; }
+      .card h2 {
+        margin: 0 0 14px;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        text-shadow: 2px 2px 0 rgba(2, 6, 30, .55);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* ---------- Section rail ---------- */
+      .rail {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .rail-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        flex: 1 1 96px;
+        min-width: 84px;
+        min-height: 104px;
+        padding: 12px 6px;
+        background: linear-gradient(180deg, var(--dq-hi) 0%, var(--dq-mid) 55%, var(--dq-lo) 100%);
+        border: 3px solid #ffffff;
+        border-radius: 10px;
+        box-shadow: inset 0 0 0 2px var(--dq-lo), inset 0 0 0 4px #ffffff, 0 4px 0 rgba(2, 6, 30, .45);
+        color: var(--ink);
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .rail-btn[hidden] { display: none; }
+      .rail-btn .ric { font-size: 36px; line-height: 1.1; }
+      .rail-btn .rlab { font-size: 17px; font-weight: 800; line-height: 1.2; }
+      .rail-btn .rlab-ja { font-size: 14px; font-weight: 700; line-height: 1.2; opacity: .9; }
+      .rail-btn.active {
+        background: linear-gradient(180deg, #ffe873 0%, var(--gold) 55%, #e6a817 100%);
+        border-color: #ffffff;
+        box-shadow: inset 0 0 0 2px #b57f06, inset 0 0 0 4px #ffffff, 0 4px 0 rgba(2, 6, 30, .45);
+        color: #231a02;
+      }
+      .rail-btn.active .rlab-ja { opacity: 1; }
+      .rail-btn:active { transform: translateY(2px); }
+      @media (prefers-reduced-motion: reduce) {
+        .rail-btn:active { transform: none; }
+      }
+      @media (min-width: 64rem) {
+        .board-area { display: flex; flex-direction: row; gap: 16px; align-items: stretch; }
+        .rail {
+          flex-direction: column;
+          flex-wrap: nowrap;
+          flex: none;
+          width: 112px;
+          margin-bottom: 0;
+          position: sticky;
+          top: 14px;
+        }
+        .rail-btn { flex: none; width: 112px; min-height: 104px; }
+        .grid { flex: 1 1 auto; min-width: 0; }
+      }
+      @media (min-width: 1600px) {
+        .rail { width: 118px; gap: 10px; }
+        .rail-btn { width: 118px; min-height: 112px; }
+        .rail-btn .ric { font-size: 36px; }
+        .rail-btn .rlab { font-size: 17px; }
+        .rail-btn .rlab-ja { font-size: 14px; }
+      }
+      /* One section shown alone: it takes the whole screen */
+      .grid.focused { grid-template-columns: 1fr; grid-template-rows: 1fr; grid-template-areas: none; }
+      .grid.focused .card { grid-area: auto; min-height: 62vh; padding: 34px 38px; justify-content: center; }
+      .grid.focused .card h2 { font-size: 26px; }
+      .grid.focused .clock-time { font-size: clamp(96px, 16vw, 170px); }
+      .grid.focused .clock-date { font-size: clamp(28px, 4.5vw, 40px); }
+      .grid.focused .greeting { font-size: 26px; }
+      .grid.focused .shift-status { font-size: 32px; }
+      .grid.focused .timeline li { font-size: 24px; padding: 12px 0; }
+      .grid.focused .wx-temp { font-size: 110px; }
+      .grid.focused .wx-icon { font-size: 110px; }
+      .grid.focused .wx-cond { font-size: 32px; }
+      .grid.focused .wx-place { font-size: 22px; }
+      .grid.focused .wx-stats .v { font-size: 30px; }
+      .grid.focused .wx-stats .k { font-size: 19px; }
+      .grid.focused .headlines a { font-size: 26px; padding: 16px 2px; }
+      .grid.focused .quake-main { font-size: 32px; }
+      .grid.focused .quake-sub { font-size: 23px; }
+      .grid.focused .bp-text { font-size: 30px; }
+      .grid.focused .bp-text small { font-size: 22px; }
+
+      /* ---------- Clock ---------- */
+      .clock-time {
+        font-size: clamp(76px, 11vw, 118px);
+        font-weight: 800;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 3px 3px 0 rgba(2, 6, 30, .5);
+      }
+      .clock-time .sec { font-size: .42em; color: var(--ink-soft); font-weight: 700; }
+      .clock-date { font-size: clamp(24px, 3.4vw, 32px); font-weight: 700; margin-top: 8px; }
+      .greeting { font-size: 23px; color: var(--ink-soft); margin-top: 6px; }
+
+      /* ---------- Work ---------- */
+      .shift-status { font-size: 27px; font-weight: 800; margin-bottom: 12px; }
+      .shift-status .dot {
+        display: inline-block; width: 13px; height: 13px; border-radius: 50%;
+        background: var(--good); margin-right: 8px;
+      }
+      .shift-status.off .dot { background: var(--gold-bright); }
+      .timeline { list-style: none; margin: 0; padding: 0; }
+      .timeline li {
+        display: flex; gap: 14px; align-items: baseline;
+        padding: 9px 0;
+        border-top: 2px dashed rgba(255, 255, 255, .45);
+        font-size: 21px;
+      }
+      .timeline li:first-child { border-top: none; }
+      .timeline .t { font-weight: 800; font-variant-numeric: tabular-nums; min-width: 138px; }
+      .timeline .what { color: var(--ink-soft); }
+      .timeline li.now { background: rgba(3, 8, 38, .5); border: 2px solid #ffffff; border-radius: 8px; padding-left: 10px; padding-right: 10px; }
+      .timeline li.now .what { color: var(--ink); font-weight: 700; }
+
+      /* ---------- Weather ---------- */
+      .wx-now { display: flex; align-items: center; gap: 20px; }
+      .wx-icon { font-size: 84px; line-height: 1; }
+      .wx-temp { font-size: 84px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 3px 3px 0 rgba(2, 6, 30, .5); }
+      .wx-cond { font-size: 26px; font-weight: 700; }
+      .wx-place { font-size: 19px; color: var(--ink-soft); }
+      .wx-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin-top: 16px; font-size: 21px; }
+      .wx-stats .k { color: var(--ink-soft); font-size: 17px; display: block; }
+      .wx-stats .v { font-weight: 800; font-size: 26px; }
+      .wx-hours { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+      .wx-hour { flex: 1 1 0; min-width: 64px; text-align: center; background: rgba(3, 8, 38, .45); border: 2px solid rgba(255, 255, 255, .65); border-radius: 8px; padding: 10px 2px; }
+      .wx-hour .h { font-size: 16px; color: var(--ink-soft); font-weight: 700; }
+      .wx-hour .tp { font-size: 23px; font-weight: 800; }
+      .wx-hour .rn { font-size: 15px; color: var(--ink-soft); }
+      .wx-note { font-size: 16px; color: var(--ink-soft); margin-top: 12px; }
+      .loc-btn {
+        margin-top: 12px; align-self: flex-start;
+        background: rgba(3, 8, 38, .45); border: 2px solid #ffffff; color: var(--ink);
+        border-radius: 10px; font-size: 19px; font-weight: 700;
+        padding: 10px 18px; cursor: pointer;
+      }
+
+      /* ---------- News ---------- */
+      .headlines { list-style: none; margin: 0 0 6px; padding: 0; }
+      .headlines li { border-top: 2px dashed rgba(255, 255, 255, .45); }
+      .headlines li:first-child { border-top: none; }
+      .headlines a {
+        display: block; padding: 12px 2px;
+        color: var(--ink); text-decoration: none;
+        font-size: 21px; font-weight: 600; min-height: 56px;
+      }
+      .headlines .src {
+        display: block; font-size: 15px; font-weight: 700;
+        letter-spacing: .08em; color: var(--gold); text-transform: uppercase;
+      }
+      .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 12px; }
+      .door {
+        display: flex; align-items: center; justify-content: center; text-align: center;
+        background: rgba(3, 8, 38, .45); border: 2px solid #ffffff; border-radius: 8px;
+        color: var(--ink); text-decoration: none; font-weight: 800; font-size: 20px; padding: 12px 6px;
+      }
+
+      /* ---------- Quake / BP ---------- */
+      .quake-main { font-size: 26px; font-weight: 800; }
+      .quake-sub { font-size: 20px; color: var(--ink-soft); margin-top: 6px; }
+      .shindo {
+        display: inline-block; background: linear-gradient(180deg, #ffe873 0%, var(--gold) 55%, #e6a817 100%); color: #231a02;
+        border: 2px solid #ffffff; border-radius: 8px; font-weight: 800; padding: 2px 12px; font-size: 22px; margin-left: 8px;
+      }
+      .card-bp { background: linear-gradient(180deg, #4a2a8f 0%, #33197a 55%, #1d0f52 100%); box-shadow: inset 0 0 0 3px #1d0f52, inset 0 0 0 6px #ffffff, var(--shadow); }
+      .bp-text { font-size: 24px; font-weight: 600; }
+      .bp-text small { display: block; font-size: 19px; color: var(--ink-soft); font-weight: 500; margin-top: 6px; }
+      .feed-state { font-size: 19px; color: var(--ink-soft); padding: 8px 0; }
+      .feed-state.err { color: var(--warn); font-weight: 700; }
+      footer.foot { margin-top: 18px; font-size: 16px; color: var(--onbg-soft); text-align: center; }
+      .spin { display: inline-block; animation: sp 1s linear infinite; }
+      @keyframes sp { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .spin { animation: none; }
+        .refresh-btn:active, .custom-btn:active { transform: none; }
+      }
+
+      /* ---------- Phone: every section big, stacked, filling the screen ---------- */
+      @media (max-width: 899px) {
+        body { font-size: 20px; }
+        .wrap { padding: 14px 12px 20px; }
+        header.top { gap: 8px 12px; padding-bottom: 10px; margin-bottom: 14px; }
+        .brand { font-size: 20px; }
+        .tagline { font-size: 19px; line-height: 1.35; }
+        .brand-block { min-width: 0; flex: 1 1 100%; }
+        .head-actions { gap: 8px; flex-wrap: wrap; margin-left: 0; }
+        .updated { font-size: 16px; text-align: left; }
+        .refresh-btn, .custom-btn { font-size: 18px; padding: 10px 16px; min-height: 52px; }
+        .guardian-door { gap: 14px; padding: 16px 18px; margin-bottom: 16px; min-height: 84px; }
+        .guardian-door .gd-shield { width: 48px; height: 56px; }
+        .guardian-door .gd-name { font-size: 27px; }
+        .guardian-door .gd-name-ja { font-size: 18px; }
+        .guardian-door .gd-sub { font-size: 17px; }
+        .guardian-door .gd-arrow { font-size: 26px; }
+        .rail { gap: 8px; margin-bottom: 16px; }
+        .rail-btn { flex: 1 1 30%; min-width: 96px; min-height: 100px; }
+        .grid { gap: 16px; grid-template-columns: 1fr; grid-auto-rows: auto; }
+        .card { padding: 24px 22px; min-height: 0; }
+        .card h2 { font-size: 20px; margin-bottom: 12px; }
+        .clock-time { font-size: 68px; }
+        .clock-date { font-size: 23px; }
+        .greeting { font-size: 20px; }
+        .shift-status { font-size: 24px; }
+        .timeline li { font-size: 19px; line-height: 1.45; padding: 8px 0; gap: 10px; flex-wrap: wrap; }
+        .timeline .t { min-width: 118px; }
+        .wx-icon { font-size: 64px; }
+        .wx-temp { font-size: 64px; }
+        .wx-cond { font-size: 23px; }
+        .wx-place { font-size: 17px; }
+        .wx-stats { grid-template-columns: 1fr 1fr; }
+        .wx-stats .k { font-size: 16px; }
+        .wx-stats .v { font-size: 24px; }
+        .headlines a { font-size: 20px; }
+        .doors { grid-template-columns: 1fr 1fr; }
+        .door { font-size: 18px; min-height: 56px; }
+        .quake-main { font-size: 23px; }
+        .quake-sub { font-size: 18px; }
+        .shindo { font-size: 20px; }
+        .bp-text { font-size: 22px; }
+        .bp-text small { font-size: 17px; }
+        .grid.focused .card { min-height: 58vh; padding: 26px 22px; }
+        .grid.focused .clock-time { font-size: 84px; }
+        .toggles { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- TV: big screen, readable across the room ---------- */
+      @media (min-width: 1600px) {
+        body { font-size: 22px; }
+        .wrap { max-width: 1760px; padding: 26px 34px 30px; }
+        .brand { font-size: 21px; }
+        .tagline { font-size: 23px; }
+        .updated { font-size: 19px; }
+        .refresh-btn, .custom-btn { font-size: 21px; padding: 14px 26px; }
+        .guardian-door { padding: 24px 30px; }
+        .guardian-door .gd-shield { width: 72px; height: 84px; }
+        .guardian-door .gd-name { font-size: 44px; }
+        .guardian-door .gd-name-ja { font-size: 24px; }
+        .guardian-door .gd-sub { font-size: 23px; }
+        .grid { gap: 20px; }
+        .card { padding: 24px 28px; border-radius: 18px; }
+        .card h2 { font-size: 21px; margin-bottom: 14px; }
+        .clock-time { font-size: 128px; }
+        .clock-date { font-size: 34px; }
+        .greeting { font-size: 26px; }
+        .shift-status { font-size: 30px; }
+        .timeline li { font-size: 24px; padding: 10px 0; }
+        .timeline .t { min-width: 160px; }
+        .wx-icon { font-size: 96px; }
+        .wx-temp { font-size: 96px; }
+        .wx-cond { font-size: 30px; }
+        .wx-place { font-size: 21px; }
+        .wx-stats { font-size: 22px; gap: 12px 24px; margin-top: 18px; }
+        .wx-stats .k { font-size: 19px; }
+        .wx-stats .v { font-size: 29px; }
+        .wx-hour .h { font-size: 18px; }
+        .wx-hour .tp { font-size: 25px; }
+        .wx-hour .rn { font-size: 17px; }
+        .wx-note { font-size: 18px; }
+        .loc-btn { font-size: 20px; }
+        .headlines a { font-size: 24px; padding: 13px 2px; }
+        .headlines .src { font-size: 16px; }
+        .door { font-size: 22px; padding: 14px 8px; }
+        .quake-main { font-size: 29px; }
+        .quake-sub { font-size: 22px; }
+        .shindo { font-size: 25px; }
+        .bp-text { font-size: 26px; }
+        .bp-text small { font-size: 21px; }
+        .feed-state { font-size: 21px; }
+        footer.foot { font-size: 18px; }
+      }
+      @media (min-width: 2400px) {
+        body { font-size: 30px; }
+        .wrap { max-width: 2280px; padding: 36px 48px 40px; }
+        .brand { font-size: 28px; }
+        .tagline { font-size: 32px; }
+        .updated { font-size: 26px; }
+        .refresh-btn, .custom-btn { font-size: 28px; padding: 18px 34px; }
+        .guardian-door { padding: 32px 40px; border-radius: 18px; }
+        .guardian-door .gd-shield { width: 96px; height: 112px; }
+        .guardian-door .gd-name { font-size: 60px; }
+        .guardian-door .gd-name-ja { font-size: 32px; }
+        .guardian-door .gd-sub { font-size: 30px; }
+        .guardian-door .gd-arrow { font-size: 46px; }
+        .grid { gap: 28px; }
+        .card { padding: 34px 40px; border-radius: 22px; }
+        .card h2 { font-size: 29px; margin-bottom: 18px; }
+        .clock-time { font-size: 176px; }
+        .clock-date { font-size: 46px; }
+        .greeting { font-size: 36px; }
+        .shift-status { font-size: 42px; }
+        .timeline li { font-size: 33px; padding: 13px 0; }
+        .timeline .t { min-width: 220px; }
+        .wx-icon { font-size: 132px; }
+        .wx-temp { font-size: 132px; }
+        .wx-cond { font-size: 41px; }
+        .wx-place { font-size: 28px; }
+        .wx-stats { font-size: 30px; }
+        .wx-stats .k { font-size: 25px; }
+        .wx-stats .v { font-size: 39px; }
+        .wx-hour .h { font-size: 24px; }
+        .wx-hour .tp { font-size: 34px; }
+        .wx-hour .rn { font-size: 23px; }
+        .headlines a { font-size: 33px; }
+        .headlines .src { font-size: 21px; }
+        .door { font-size: 30px; }
+        .quake-main { font-size: 39px; }
+        .quake-sub { font-size: 30px; }
+        .shindo { font-size: 34px; }
+        .bp-text { font-size: 35px; }
+        .bp-text small { font-size: 28px; }
+        .feed-state { font-size: 28px; }
+        footer.foot { font-size: 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand-block">
+          <div class="brand">🛡️ SG Morning Board</div>
+          <div class="tagline">“Where everyone feels relaxed and energetic for the day's battle.”</div>
+        </div>
+        <div class="head-actions">
+          <div class="updated" id="updatedStamp">Live data loads when you open this page.</div>
+          <button class="refresh-btn" id="refreshBtn" type="button">↻ Refresh</button>
+          <button class="custom-btn" id="customBtn" type="button" aria-expanded="false">⚙️ Customize</button>
+        </div>
+      </header>
+
+      <!-- SAFEWAY GUARDIAN FRONT DOOR -->
+      <a class="guardian-door" href="https://nickjaimes.github.io/SG-GUARDIAN-STATION/" target="_blank" rel="noopener" aria-label="Open SAFEWAY GUARDIAN">
+        <svg class="gd-shield" viewBox="0 0 64 74" aria-hidden="true" focusable="false">
+          <path d="M32 3 L59 12 V36 C59 55 48 66 32 71 C16 66 5 55 5 36 V12 Z" fill="#12247e" stroke="#ffffff" stroke-width="3" />
+          <path d="M20 37 L29 46 L45 27" fill="none" stroke="#ffd83d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="gd-text">
+          <span class="gd-name">SAFEWAY GUARDIAN</span>
+          <span class="gd-name-ja" lang="ja">セーフウェイ・ガーディアン</span>
+          <span class="gd-sub">Open the Guardian — SOS, weather, tsunami watch</span>
+        </span>
+        <span class="gd-arrow" aria-hidden="true">▶</span>
+      </a>
+
+      <!-- CUSTOMIZE PANEL -->
+      <section class="custom-panel" id="customPanel" hidden aria-label="Customize your board">
+        <h2>⚙️ Make this board yours</h2>
+        <div class="sub">Your choices are saved on this device only, and the board remembers them next visit.</div>
+        <div class="cgrid">
+          <div class="cfield">
+            <label class="flabel" for="fName">Your name (for the greeting)</label>
+            <input type="text" id="fName" placeholder="e.g. Nick" autocomplete="name" />
+          </div>
+          <div class="cfield">
+            <label class="flabel" for="fCity">Weather city</label>
+            <select id="fCity"></select>
+          </div>
+          <div class="cfield">
+            <label class="flabel" for="fWorkLabel">Work — what your shift is</label>
+            <input type="text" id="fWorkLabel" />
+          </div>
+          <div class="cfield">
+            <label class="flabel">Shift hours</label>
+            <div class="time-row">
+              <div class="tf"><span>Starts</span><input type="time" id="fStart" /></div>
+              <div class="tf"><span>Ends</span><input type="time" id="fEnd" /></div>
+            </div>
+          </div>
+          <div class="cfield">
+            <label class="flabel" for="fNotes">Commute notes (one step per line)</label>
+            <textarea id="fNotes"></textarea>
+          </div>
+          <div class="cfield">
+            <label class="flabel">Panels on your board</label>
+            <div class="toggles" id="panelToggles"></div>
+          </div>
+          <div class="cfield">
+            <label class="flabel">Theme</label>
+            <div class="theme-row" id="themeRow">
+              <label class="theme-opt"><input type="radio" name="theme" value="auto" />Auto</label>
+              <label class="theme-opt"><input type="radio" name="theme" value="light" />☀️ Light</label>
+              <label class="theme-opt"><input type="radio" name="theme" value="dark" />🌙 Dark</label>
+            </div>
+          </div>
+        </div>
+        <div class="cactions">
+          <button class="save-btn" id="saveBtn" type="button">✓ Save my board</button>
+          <button class="reset-btn" id="resetBtn" type="button">Reset to defaults</button>
+          <button class="close-btn" id="closeBtn" type="button">Close</button>
+        </div>
+      </section>
+
+      <div class="board-area" id="boardArea">
+        <nav class="rail" id="rail" aria-label="Show one section of the board"></nav>
+        <div class="grid" id="boardGrid">
+        <!-- CLOCK -->
+        <section class="card card-clock" data-panel="clock" aria-label="Clock">
+          <h2>🕐 Local Time</h2>
+          <div class="clock-time" id="clockTime">--:--<span class="sec">:--</span></div>
+          <div class="clock-date" id="clockDate">—</div>
+          <div class="greeting" id="greeting">Good morning.</div>
+        </section>
+
+        <!-- WORK -->
+        <section class="card card-work" data-panel="work" aria-label="Work schedule">
+          <h2>🏭 Work Schedule</h2>
+          <div class="shift-status" id="shiftStatus">—</div>
+          <ul class="timeline" id="timeline"></ul>
+        </section>
+
+        <!-- WEATHER -->
+        <section class="card card-weather" data-panel="weather" aria-label="Weather">
+          <h2>🌦️ Weather</h2>
+          <div id="wxBody">
+            <div class="feed-state"><span class="spin">⟳</span> Loading live weather…</div>
+          </div>
+          <button class="loc-btn" id="locBtn" type="button">📍 Use my location instead</button>
+        </section>
+
+        <!-- NEWS -->
+        <section class="card card-news" data-panel="news" aria-label="Breaking news">
+          <h2>📰 Breaking News</h2>
+          <div id="newsBody">
+            <div class="feed-state"><span class="spin">⟳</span> Loading top headlines…</div>
+          </div>
+          <div class="doors">
+            <a class="door" href="https://www3.nhk.or.jp/nhkworld/en/news/" target="_blank" rel="noopener">NHK World</a>
+            <a class="door" href="https://www.japantimes.co.jp/" target="_blank" rel="noopener">Japan Times</a>
+            <a class="door" href="https://www.bbc.com/news" target="_blank" rel="noopener">BBC News</a>
+            <a class="door" href="https://www.inquirer.net/" target="_blank" rel="noopener">Inquirer 🇵🇭</a>
+          </div>
+        </section>
+
+        <!-- QUAKE -->
+        <section class="card card-quake" data-panel="quake" aria-label="Latest earthquake in Japan">
+          <h2>🌏 Latest Earthquake · Japan</h2>
+          <div id="quakeBody">
+            <div class="feed-state"><span class="spin">⟳</span> Checking the P2P earthquake feed…</div>
+          </div>
+        </section>
+
+        <!-- BP -->
+        <section class="card card-bp" data-panel="bp" aria-label="Morning health reminder">
+          <h2>❤️ Morning Reminder</h2>
+          <div class="bp-text">
+            Blood pressure check — before breakfast.
+            <small>Part of the morning routine, every day before work.</small>
+          </div>
+        </section>
+        </div>
+      </div>
+
+      <footer class="foot">
+        Weather: Open-Meteo · Earthquakes: P2P Quake (Japan) · Headlines: NHK World.
+        Everything is fetched fresh by your browser each time this page opens — if a feed can't be reached, the board says so instead of showing old news.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ============ SETTINGS ============ */
+        var KEY = "sg-morning-board-settings-v1";
+        var CITIES = [
+          { id: "tokyo",    name: "Tokyo",        lat: 35.6762, lon: 139.6503 },
+          { id: "saitama",  name: "Saitama",      lat: 35.8617, lon: 139.6455 },
+          { id: "yokohama", name: "Yokohama",     lat: 35.4437, lon: 139.6380 },
+          { id: "osaka",    name: "Osaka",        lat: 34.6937, lon: 135.5023 },
+          { id: "kyoto",    name: "Kyoto",        lat: 35.0116, lon: 135.7681 },
+          { id: "kobe",     name: "Kobe",         lat: 34.6901, lon: 135.1956 },
+          { id: "nagoya",   name: "Nagoya",       lat: 35.1815, lon: 136.9066 },
+          { id: "fukuoka",  name: "Fukuoka",      lat: 33.5904, lon: 130.4017 },
+          { id: "hiroshima",name: "Hiroshima",    lat: 34.3853, lon: 132.4553 },
+          { id: "sendai",   name: "Sendai",       lat: 38.2682, lon: 140.8694 },
+          { id: "sapporo",  name: "Sapporo",      lat: 43.0618, lon: 141.3545 },
+          { id: "naha",     name: "Naha (Okinawa)", lat: 26.2124, lon: 127.6809 },
+          { id: "gps",      name: "📍 My location (GPS)", lat: null, lon: null }
+        ];
+        var PANELS = [
+          { id: "clock",   label: "🕐 Clock" },
+          { id: "weather", label: "🌦️ Weather" },
+          { id: "news",    label: "📰 News" },
+          { id: "work",    label: "🏭 Work schedule" },
+          { id: "quake",   label: "🌏 Earthquake glance" },
+          { id: "bp",      label: "❤️ Health reminder" }
+        ];
+        var DEFAULTS = {
+          name: "",
+          city: "tokyo",
+          gpsLat: null, gpsLon: null,
+          workLabel: "TOSHIBA ELEVATOR — quality inspection",
+          start: "08:15",
+          end: "17:00",
+          notes: "🚲 Bike to the station — about 5 minutes\n🚃 Train to Kita-Fuchū station\n🚶 10-minute quiet walk through the Toshiba compound",
+          panels: { clock: true, weather: true, news: true, work: true, quake: true, bp: true },
+          theme: "auto"
+        };
+        function loadSettings() {
+          var s = JSON.parse(JSON.stringify(DEFAULTS));
+          try {
+            var raw = localStorage.getItem(KEY);
+            if (raw) {
+              var saved = JSON.parse(raw);
+              for (var k in DEFAULTS) {
+                if (saved[k] !== undefined) s[k] = saved[k];
+              }
+              if (saved.panels) {
+                for (var p in DEFAULTS.panels) {
+                  if (saved.panels[p] !== undefined) s.panels[p] = saved.panels[p];
+                }
+              }
+            }
+          } catch (e) { /* storage unavailable — defaults rule */ }
+          return s;
+        }
+        var S = loadSettings();
+        function saveSettings() {
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode etc. */ }
+        }
+        function cityOf() {
+          for (var i = 0; i < CITIES.length; i++) if (CITIES[i].id === S.city) return CITIES[i];
+          return CITIES[0];
+        }
+        function wxPlace() {
+          var c = cityOf();
+          if (c.id === "gps") {
+            if (S.gpsLat != null && S.gpsLon != null) return { name: "Your location", lat: S.gpsLat, lon: S.gpsLon };
+            return null; // needs a GPS fix first
+          }
+          return { name: c.name + ", Japan", lat: c.lat, lon: c.lon };
+        }
+
+        /* ============ HELPERS ============ */
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function fetchJSON(url, timeoutMs) {
+          return new Promise(function (resolve, reject) {
+            var done = false;
+            var timer = setTimeout(function () { if (!done) { done = true; reject(new Error("timeout")); } }, timeoutMs || 9000);
+            fetch(url).then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            }).then(function (j) {
+              if (!done) { done = true; clearTimeout(timer); resolve(j); }
+            }).catch(function (e) {
+              if (!done) { done = true; clearTimeout(timer); reject(e); }
+            });
+          });
+        }
+        function fetchText(url, timeoutMs) {
+          return new Promise(function (resolve, reject) {
+            var done = false;
+            var timer = setTimeout(function () { if (!done) { done = true; reject(new Error("timeout")); } }, timeoutMs || 9000);
+            fetch(url).then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.text();
+            }).then(function (t) {
+              if (!done) { done = true; clearTimeout(timer); resolve(t); }
+            }).catch(function (e) {
+              if (!done) { done = true; clearTimeout(timer); reject(e); }
+            });
+          });
+        }
+        var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        function stampUpdated() {
+          var now = new Date();
+          document.getElementById("updatedStamp").innerHTML =
+            "Updated <strong>" + pad(now.getHours()) + ":" + pad(now.getMinutes()) + "</strong> · " +
+            DAYS[now.getDay()].slice(0, 3) + " " + MONTHS[now.getMonth()].slice(0, 3) + " " + now.getDate();
+        }
+        function fmtTime(hhmm) {
+          var p = String(hhmm || "08:15").split(":");
+          var h = parseInt(p[0], 10) || 0;
+          return h + ":" + pad(parseInt(p[1], 10) || 0);
+        }
+        function minsOf(hhmm) {
+          var p = String(hhmm || "0:0").split(":");
+          return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+        }
+
+        /* ============ CLOCK + GREETING ============ */
+        var clockTime = document.getElementById("clockTime");
+        var clockDate = document.getElementById("clockDate");
+        var greetingEl = document.getElementById("greeting");
+        function tickClock() {
+          var now = new Date();
+          var h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+          clockTime.innerHTML = pad(h) + ":" + pad(m) + '<span class="sec">:' + pad(s) + "</span>";
+          clockDate.textContent = DAYS[now.getDay()] + ", " + MONTHS[now.getMonth()] + " " + now.getDate() + ", " + now.getFullYear();
+          var who = S.name ? ", " + S.name : "";
+          var g;
+          if (h < 5) g = "Still night" + who + " — rest well.";
+          else if (h < 12) g = "Good morning" + who + ". Here's your day at a glance.";
+          else if (h < 17) g = "Good afternoon" + who + ". Here's the board right now.";
+          else if (h < 21) g = "Good evening" + who + ". Here's the board right now.";
+          else g = "Good night" + who + ". Tomorrow's board will be here in the morning.";
+          greetingEl.textContent = g;
+          updateShift(now);
+        }
+
+        /* ============ WORK SCHEDULE ============ */
+        var shiftStatus = document.getElementById("shiftStatus");
+        var timeline = document.getElementById("timeline");
+        function renderTimeline() {
+          var html = "";
+          var lines = String(S.notes || "").split("\n");
+          var first = true;
+          for (var i = 0; i < lines.length; i++) {
+            var line = lines[i].replace(/^\s+|\s+$/g, "");
+            if (!line) continue;
+            html += '<li data-phase="commute"><span class="t">' + (first ? "Commute" : "") + '</span><span class="what">' + esc(line) + "</span></li>";
+            first = false;
+          }
+          html += '<li data-phase="shift"><span class="t">' + fmtTime(S.start) + " – " + fmtTime(S.end) + '</span><span class="what">🏭 ' + esc(S.workLabel) + "</span></li>";
+          html += '<li data-phase="done"><span class="t">' + fmtTime(S.end) + ' →</span><span class="what">🏠 Shift done — head home</span></li>';
+          timeline.innerHTML = html;
+        }
+        var shiftKey = "";
+        function updateShift(now) {
+          if (!S.panels.work) return;
+          var day = now.getDay();
+          var mins = now.getHours() * 60 + now.getMinutes();
+          var startM = minsOf(S.start), endM = minsOf(S.end);
+          var weekend = (day === 0 || day === 6);
+          var phase = weekend ? "wknd" : (mins < startM ? "pre" : (mins < endM ? "on" : "post"));
+          var key = phase + "|" + Math.floor((startM - mins) / 15);
+          if (key === shiftKey) return;
+          shiftKey = key;
+          if (weekend) {
+            shiftStatus.innerHTML = '<span class="dot"></span>Weekend — no shift today. Rest day.';
+            shiftStatus.classList.add("off");
+          } else if (phase === "pre") {
+            var left = startM - mins;
+            shiftStatus.innerHTML = '<span class="dot"></span>Shift: ' + fmtTime(S.start) + " – " + fmtTime(S.end) +
+              " · starts in " + Math.floor(left / 60) + "h " + pad(left % 60) + "m";
+            shiftStatus.classList.remove("off");
+          } else if (phase === "on") {
+            shiftStatus.innerHTML = '<span class="dot"></span>On shift now — until ' + fmtTime(S.end);
+            shiftStatus.classList.remove("off");
+          } else {
+            shiftStatus.innerHTML = '<span class="dot"></span>Shift done for today. Well earned rest.';
+            shiftStatus.classList.add("off");
+          }
+          var items = timeline.querySelectorAll("li");
+          for (var i = 0; i < items.length; i++) {
+            var ph = items[i].getAttribute("data-phase");
+            var active = !weekend && ((phase === "pre" && ph === "commute") || (phase === "on" && ph === "shift") || (phase === "post" && ph === "done"));
+            if (active) items[i].classList.add("now"); else items[i].classList.remove("now");
+          }
+        }
+
+        /* ============ WEATHER (Open-Meteo) ============ */
+        var wxBody = document.getElementById("wxBody");
+        var WMO = {
+          0: ["☀️", "Clear sky"], 1: ["🌤️", "Mostly clear"], 2: ["⛅", "Partly cloudy"], 3: ["☁️", "Overcast"],
+          45: ["🌫️", "Fog"], 48: ["🌫️", "Fog"],
+          51: ["🌦️", "Light drizzle"], 53: ["🌦️", "Drizzle"], 55: ["🌦️", "Drizzle"],
+          56: ["🌧️", "Freezing drizzle"], 57: ["🌧️", "Freezing drizzle"],
+          61: ["🌧️", "Light rain"], 63: ["🌧️", "Rain"], 65: ["🌧️", "Heavy rain"],
+          66: ["🌧️", "Freezing rain"], 67: ["🌧️", "Freezing rain"],
+          71: ["🌨️", "Light snow"], 73: ["🌨️", "Snow"], 75: ["🌨️", "Heavy snow"], 77: ["🌨️", "Snow grains"],
+          80: ["🌦️", "Light showers"], 81: ["🌦️", "Showers"], 82: ["🌧️", "Heavy showers"],
+          85: ["🌨️", "Snow showers"], 86: ["🌨️", "Snow showers"],
+          95: ["⛈️", "Thunderstorm"], 96: ["⛈️", "Thunderstorm with hail"], 99: ["⛈️", "Thunderstorm with hail"]
+        };
+        function wmo(code) { return WMO[code] || ["🌡️", "—"]; }
+
+        function loadWeather() {
+          var place = wxPlace();
+          if (!place) {
+            wxBody.innerHTML = '<div class="feed-state">📍 GPS city chosen — tap “Use my location” so the board can find your sky.</div>';
+            return Promise.resolve();
+          }
+          wxBody.innerHTML = '<div class="feed-state"><span class="spin">⟳</span> Loading live weather…</div>';
+          var url = "https://api.open-meteo.com/v1/forecast?latitude=" + place.lat + "&longitude=" + place.lon +
+            "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
+            "&hourly=temperature_2m,precipitation_probability" +
+            "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+            "&timezone=auto&forecast_days=1";
+          return fetchJSON(url, 9000).then(function (d) {
+            var cur = d.current, day = d.daily;
+            var c = wmo(cur.weather_code);
+            var html = "";
+            html += '<div class="wx-now"><div class="wx-icon">' + c[0] + '</div><div>' +
+              '<div class="wx-temp">' + Math.round(cur.temperature_2m) + '°</div>' +
+              '<div class="wx-cond">' + esc(c[1]) + '</div>' +
+              '<div class="wx-place">' + esc(place.name) + ' · feels like ' + Math.round(cur.apparent_temperature) + '°</div>' +
+              "</div></div>";
+            html += '<div class="wx-stats">' +
+              '<div><span class="k">High / Low</span><span class="v">' + Math.round(day.temperature_2m_max[0]) + '° / ' + Math.round(day.temperature_2m_min[0]) + '°</span></div>' +
+              '<div><span class="k">Rain chance</span><span class="v">' + (day.precipitation_probability_max && day.precipitation_probability_max[0] != null ? day.precipitation_probability_max[0] + "%" : "—") + '</span></div>' +
+              '<div><span class="k">Humidity</span><span class="v">' + cur.relative_humidity_2m + '%</span></div>' +
+              '<div><span class="k">Wind</span><span class="v">' + Math.round(cur.wind_speed_10m) + ' km/h</span></div>' +
+              "</div>";
+            if (d.hourly && d.hourly.time) {
+              var nowH = new Date().getHours();
+              var cells = "";
+              var count = 0;
+              for (var i = 0; i < d.hourly.time.length && count < 6; i++) {
+                var hh = parseInt(d.hourly.time[i].slice(11, 13), 10);
+                if (hh >= nowH) {
+                  var rp = d.hourly.precipitation_probability ? d.hourly.precipitation_probability[i] : null;
+                  cells += '<div class="wx-hour"><div class="h">' + pad(hh) + ':00</div><div class="tp">' +
+                    Math.round(d.hourly.temperature_2m[i]) + '°</div><div class="rn">' + (rp != null ? "💧" + rp + "%" : "") + "</div></div>";
+                  count++;
+                }
+              }
+              if (cells) html += '<div class="wx-hours">' + cells + "</div>";
+            }
+            html += '<div class="wx-note">Live from Open-Meteo · just fetched.</div>';
+            wxBody.innerHTML = html;
+          }).catch(function () {
+            wxBody.innerHTML = '<div class="feed-state err">⚠️ Weather couldn\'t be reached just now — tap Refresh. No old weather is shown as if it were new.</div>';
+          });
+        }
+
+        function useGPS(btn) {
+          if (!navigator.geolocation) {
+            if (btn) btn.textContent = "Location is not available on this device";
+            return;
+          }
+          if (btn) btn.textContent = "Finding you…";
+          navigator.geolocation.getCurrentPosition(function (pos) {
+            S.city = "gps";
+            S.gpsLat = Math.round(pos.coords.latitude * 10000) / 10000;
+            S.gpsLon = Math.round(pos.coords.longitude * 10000) / 10000;
+            saveSettings();
+            syncForm();
+            if (btn) btn.textContent = "📍 Showing your location";
+            loadWeather().then(stampUpdated, stampUpdated);
+          }, function () {
+            if (btn) btn.textContent = "📍 Location not shared — tap to try again";
+          }, { timeout: 8000 });
+        }
+        document.getElementById("locBtn").addEventListener("click", function () { useGPS(this); });
+
+        /* ============ EARTHQUAKE (P2P Quake) ============ */
+        var quakeBody = document.getElementById("quakeBody");
+        var SHINDO = { 10: "1", 20: "2", 30: "3", 40: "4", 45: "5-lower", 50: "5-upper", 55: "6-lower", 60: "6-upper", 70: "7" };
+        function loadQuake() {
+          quakeBody.innerHTML = '<div class="feed-state"><span class="spin">⟳</span> Checking the P2P earthquake feed…</div>';
+          return fetchJSON("https://api.p2pquake.net/v2/history?codes=551&limit=1", 9000).then(function (arr) {
+            if (!arr || !arr.length || !arr[0].earthquake) throw new Error("empty");
+            var q = arr[0].earthquake;
+            var t = String(arr[0].time || "").slice(0, 16);
+            var parts = t.split(" ");
+            var dateBit = parts[0] ? parts[0].slice(5) : "";
+            var timeBit = parts[1] || "";
+            var scale = SHINDO[q.maxScale] || String(q.maxScale);
+            var hypo = q.hypocenter && q.hypocenter.name ? q.hypocenter.name : "Japan region";
+            var mag = q.hypocenter && q.hypocenter.magnitude != null && q.hypocenter.magnitude > 0 ? "M" + q.hypocenter.magnitude : "";
+            quakeBody.innerHTML =
+              '<div class="quake-main">' + esc(hypo) + '<span class="shindo">Shindo ' + esc(scale) + "</span></div>" +
+              '<div class="quake-sub">' + esc(dateBit) + " " + esc(timeBit) + (mag ? " · " + esc(mag) : "") +
+              " · most recent report from the P2P Quake network. For official alerts, follow JMA.</div>";
+          }).catch(function () {
+            quakeBody.innerHTML = '<div class="feed-state err">⚠️ Quake feed couldn\'t be reached — tap Refresh. Always follow JMA for official alerts.</div>';
+          });
+        }
+
+        /* ============ NEWS (NHK World headlines + doors) ============ */
+        var newsBody = document.getElementById("newsBody");
+        function loadNews() {
+          newsBody.innerHTML = '<div class="feed-state"><span class="spin">⟳</span> Loading top headlines…</div>';
+          var rss = "https://www3.nhk.or.jp/nhkworld/en/news/feed/";
+          var proxied = "https://api.allorigins.win/raw?url=" + encodeURIComponent(rss);
+          return fetchText(proxied, 10000).then(function (xmlText) {
+            var doc = new DOMParser().parseFromString(xmlText, "text/xml");
+            var items = doc.querySelectorAll("item");
+            if (!items.length) throw new Error("no items");
+            var html = '<ul class="headlines">';
+            var n = Math.min(items.length, 5);
+            for (var i = 0; i < n; i++) {
+              var title = items[i].querySelector("title");
+              var link = items[i].querySelector("link");
+              var t = title ? title.textContent : "";
+              var l = link ? link.textContent : "https://www3.nhk.or.jp/nhkworld/en/news/";
+              if (t) html += '<li><a href="' + esc(l) + '" target="_blank" rel="noopener"><span class="src">NHK World</span>' + esc(t) + "</a></li>";
+            }
+            html += "</ul>";
+            newsBody.innerHTML = html;
+          }).catch(function () {
+            newsBody.innerHTML = '<div class="feed-state err">⚠️ Headlines couldn\'t load just now — the doors below go straight to the newsrooms.</div>';
+          });
+        }
+
+        /* ============ SECTION RAIL ============ */
+        var RAIL = [
+          { id: "all",     icon: "🏠",  label: "Board",   labelJa: "ボード" },
+          { id: "clock",   icon: "🕐",  label: "Time",    labelJa: "時刻" },
+          { id: "work",    icon: "🏭",  label: "Work",    labelJa: "仕事" },
+          { id: "weather", icon: "🌦️", label: "Weather", labelJa: "天気" },
+          { id: "news",    icon: "📰",  label: "News",    labelJa: "ニュース" },
+          { id: "quake",   icon: "🌏",  label: "Quake",   labelJa: "地震" },
+          { id: "bp",      icon: "❤️",  label: "Health",  labelJa: "健康" }
+        ];
+        var railEl = document.getElementById("rail");
+        var boardGrid = document.getElementById("boardGrid");
+        var boardArea = document.getElementById("boardArea");
+        var focusId = "all";
+        var railBtns = {};
+        (function buildRail() {
+          for (var i = 0; i < RAIL.length; i++) {
+            (function (item) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "rail-btn";
+              b.setAttribute("data-rail", item.id);
+              b.setAttribute("aria-pressed", item.id === "all" ? "true" : "false");
+              b.setAttribute("aria-label", item.id === "all" ? "Show the whole board" : "Show only: " + item.label);
+              b.innerHTML = '<span class="ric" aria-hidden="true">' + item.icon + '</span><span class="rlab">' + item.label + '</span><span class="rlab-ja" lang="ja">' + item.labelJa + "</span>";
+              b.addEventListener("click", function () { setFocus(item.id, true); });
+              railEl.appendChild(b);
+              railBtns[item.id] = b;
+            })(RAIL[i]);
+          }
+        })();
+        function applyVisibility() {
+          var cards = document.querySelectorAll("[data-panel]");
+          for (var i = 0; i < cards.length; i++) {
+            var id = cards[i].getAttribute("data-panel");
+            var show = !!S.panels[id] && (focusId === "all" || focusId === id);
+            if (show) cards[i].removeAttribute("hidden");
+            else cards[i].setAttribute("hidden", "");
+          }
+          boardGrid.classList.toggle("focused", focusId !== "all");
+        }
+        function syncRail() {
+          if (focusId !== "all" && !S.panels[focusId]) focusId = "all";
+          for (var id in railBtns) {
+            var b = railBtns[id];
+            if (id !== "all" && !S.panels[id]) b.setAttribute("hidden", "");
+            else b.removeAttribute("hidden");
+            var on = id === focusId;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          applyVisibility();
+        }
+        function setFocus(id, scroll) {
+          focusId = id;
+          syncRail();
+          if (scroll) boardArea.scrollIntoView({ block: "start" });
+        }
+
+        /* ============ APPLY SETTINGS ============ */
+        function applySettings() {
+          var root = document.documentElement;
+          if (S.theme === "dark") root.setAttribute("data-theme", "dark");
+          else root.setAttribute("data-theme", "light");
+          root.style.colorScheme = S.theme === "dark" ? "dark" : "light";
+          syncRail();
+          renderTimeline();
+          shiftKey = "";
+          tickClock();
+        }
+
+        /* ============ CUSTOMIZE PANEL ============ */
+        var panel = document.getElementById("customPanel");
+        var customBtn = document.getElementById("customBtn");
+        var fName = document.getElementById("fName");
+        var fCity = document.getElementById("fCity");
+        var fWorkLabel = document.getElementById("fWorkLabel");
+        var fStart = document.getElementById("fStart");
+        var fEnd = document.getElementById("fEnd");
+        var fNotes = document.getElementById("fNotes");
+        var togglesBox = document.getElementById("panelToggles");
+        // Build city options
+        (function () {
+          var html = "";
+          for (var i = 0; i < CITIES.length; i++) html += '<option value="' + CITIES[i].id + '">' + esc(CITIES[i].name) + "</option>";
+          fCity.innerHTML = html;
+        })();
+        // Build panel toggles
+        (function () {
+          var html = "";
+          for (var i = 0; i < PANELS.length; i++) {
+            html += '<label class="toggle"><input type="checkbox" data-toggle="' + PANELS[i].id + '" /> ' + PANELS[i].label + "</label>";
+          }
+          togglesBox.innerHTML = html;
+        })();
+        function syncForm() {
+          fName.value = S.name || "";
+          fCity.value = S.city;
+          fWorkLabel.value = S.workLabel;
+          fStart.value = S.start;
+          fEnd.value = S.end;
+          fNotes.value = S.notes;
+          var boxes = togglesBox.querySelectorAll("input[data-toggle]");
+          for (var i = 0; i < boxes.length; i++) boxes[i].checked = !!S.panels[boxes[i].getAttribute("data-toggle")];
+          var radios = document.querySelectorAll('input[name="theme"]');
+          for (var j = 0; j < radios.length; j++) {
+            radios[j].checked = radios[j].value === S.theme;
+            radios[j].parentNode.classList.toggle("sel", radios[j].checked);
+          }
+        }
+        var themeRow = document.getElementById("themeRow");
+        themeRow.addEventListener("change", function () {
+          var radios = themeRow.querySelectorAll('input[name="theme"]');
+          for (var i = 0; i < radios.length; i++) radios[i].parentNode.classList.toggle("sel", radios[i].checked);
+        });
+        function openPanel() {
+          syncForm();
+          panel.removeAttribute("hidden");
+          customBtn.setAttribute("aria-expanded", "true");
+          panel.scrollIntoView({ block: "nearest" });
+        }
+        function closePanel() {
+          panel.setAttribute("hidden", "");
+          customBtn.setAttribute("aria-expanded", "false");
+        }
+        customBtn.addEventListener("click", function () {
+          if (panel.hasAttribute("hidden")) openPanel(); else closePanel();
+        });
+        document.getElementById("closeBtn").addEventListener("click", closePanel);
+        document.getElementById("saveBtn").addEventListener("click", function () {
+          S.name = fName.value.replace(/^\s+|\s+$/g, "");
+          S.city = fCity.value;
+          S.workLabel = fWorkLabel.value.replace(/^\s+|\s+$/g, "") || DEFAULTS.workLabel;
+          if (fStart.value) S.start = fStart.value;
+          if (fEnd.value) S.end = fEnd.value;
+          S.notes = fNotes.value;
+          var boxes = togglesBox.querySelectorAll("input[data-toggle]");
+          for (var i = 0; i < boxes.length; i++) S.panels[boxes[i].getAttribute("data-toggle")] = boxes[i].checked;
+          var radios = document.querySelectorAll('input[name="theme"]');
+          for (var j = 0; j < radios.length; j++) if (radios[j].checked) S.theme = radios[j].value;
+          saveSettings();
+          applySettings();
+          closePanel();
+          if (S.city === "gps" && S.gpsLat == null) useGPS(null);
+          loadAll();
+        });
+        document.getElementById("resetBtn").addEventListener("click", function () {
+          S = JSON.parse(JSON.stringify(DEFAULTS));
+          saveSettings();
+          syncForm();
+          applySettings();
+          loadAll();
+        });
+
+        /* ============ REFRESH ============ */
+        var refreshBtn = document.getElementById("refreshBtn");
+        function settle() { return function () {}; }
+        function loadAll() {
+          refreshBtn.disabled = true;
+          refreshBtn.textContent = "⟳ Updating…";
+          var jobs = [];
+          if (S.panels.weather) jobs.push(loadWeather().then(settle(), settle()));
+          if (S.panels.quake) jobs.push(loadQuake().then(settle(), settle()));
+          if (S.panels.news) jobs.push(loadNews().then(settle(), settle()));
+          Promise.all(jobs).then(function () {
+            stampUpdated();
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = "↻ Refresh";
+          });
+        }
+        refreshBtn.addEventListener("click", loadAll);
+
+        /* ============ START ============ */
+        applySettings();
+        tickClock();
+        setInterval(tickClock, 1000);
+        loadAll();
+      })();
+    </script>
+  </body>
+</html>
