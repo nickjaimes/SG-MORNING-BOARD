@@ -251,25 +251,28 @@
       @media (min-width: 900px) {
         .grid {
           grid-template-columns: 1.05fr 1.15fr 1fr;
-          grid-template-rows: 1fr 1fr 1fr;
+          grid-template-rows: 1fr 1fr 1fr 1fr;
           grid-template-areas:
-            "clock weather news"
-            "work  weather news"
-            "work  quake   bp";
+            "clock    weather news"
+            "work     weather news"
+            "coverage quake   bp"
+            "editwork editwork bp";
           align-items: stretch;
         }
         .card-clock { grid-area: clock; }
         .card-work { grid-area: work; }
+        .card-coverage { grid-area: coverage; }
+        .card-editwork { grid-area: editwork; }
         .card-weather { grid-area: weather; }
         .card-news { grid-area: news; }
         .card-quake { grid-area: quake; }
         .card-bp { grid-area: bp; }
       }
       .card {
-        background: linear-gradient(180deg, var(--dq-hi) 0%, var(--dq-mid) 55%, var(--dq-lo) 100%);
+        background: linear-gradient(180deg, var(--c-hi, var(--dq-hi)) 0%, var(--c-mid, var(--dq-mid)) 55%, var(--c-lo, var(--dq-lo)) 100%);
         border: 3px solid #ffffff;
         border-radius: 12px;
-        box-shadow: inset 0 0 0 3px var(--dq-lo), inset 0 0 0 6px #ffffff, var(--shadow);
+        box-shadow: inset 0 0 0 3px var(--c-lo, var(--dq-lo)), inset 0 0 0 6px #ffffff, var(--shadow);
         padding: 28px 30px;
         display: flex;
         flex-direction: column;
@@ -277,6 +280,26 @@
         min-height: 220px;
       }
       .card[hidden] { display: none; }
+
+      /* ---------- Section colours: one DQ jewel tone per section ----------
+         The Board itself keeps royal blue (--dq-*). Each card and its rail
+         button share the same --c-* trio, so a button and its room match. */
+      .card-clock,    .rail-btn.rail-clock    { --c-hi: #0b8584; --c-mid: #096664; --c-lo: #043c3b; } /* Time — teal */
+      .card-work,     .rail-btn.rail-work     { --c-hi: #cc6608; --c-mid: #9c4d06; --c-lo: #572a02; } /* Work — amber */
+      .card-coverage, .rail-btn.rail-coverage { --c-hi: #7c4dd6; --c-mid: #5b2fb4; --c-lo: #2f1470; } /* Coverage — violet */
+      .card-editwork, .rail-btn.rail-editwork { --c-hi: #c92a7e; --c-mid: #a11763; --c-lo: #5c0c38; } /* Edit Work — magenta */
+      .card-weather,  .rail-btn.rail-weather  { --c-hi: #1779b8; --c-mid: #0d5c96; --c-lo: #063a63; } /* Weather — sky blue */
+      .card-news,     .rail-btn.rail-news     { --c-hi: #9a7200; --c-mid: #75550a; --c-lo: #45300a; } /* News — deep gold */
+      .card-quake,    .rail-btn.rail-quake    { --c-hi: #d63a2f; --c-mid: #b02318; --c-lo: #5f0f08; } /* Quake — red */
+      .card-bp,       .rail-btn.rail-bp       { --c-hi: #22803f; --c-mid: #176b31; --c-lo: #0a421d; } /* Health — green */
+      :root[data-theme="dark"] .card-clock,    :root[data-theme="dark"] .rail-btn.rail-clock    { --c-hi: #096664; --c-mid: #07504e; --c-lo: #032c2b; }
+      :root[data-theme="dark"] .card-work,     :root[data-theme="dark"] .rail-btn.rail-work     { --c-hi: #9c4d06; --c-mid: #7a3c05; --c-lo: #3f1f01; }
+      :root[data-theme="dark"] .card-coverage, :root[data-theme="dark"] .rail-btn.rail-coverage { --c-hi: #5b2fb4; --c-mid: #47238f; --c-lo: #200c52; }
+      :root[data-theme="dark"] .card-editwork, :root[data-theme="dark"] .rail-btn.rail-editwork { --c-hi: #a11763; --c-mid: #7e124c; --c-lo: #450a29; }
+      :root[data-theme="dark"] .card-weather,  :root[data-theme="dark"] .rail-btn.rail-weather  { --c-hi: #0d5c96; --c-mid: #0a4977; --c-lo: #042a47; }
+      :root[data-theme="dark"] .card-news,     :root[data-theme="dark"] .rail-btn.rail-news     { --c-hi: #75550a; --c-mid: #5a4208; --c-lo: #332406; }
+      :root[data-theme="dark"] .card-quake,    :root[data-theme="dark"] .rail-btn.rail-quake    { --c-hi: #b02318; --c-mid: #8c1b12; --c-lo: #470b06; }
+      :root[data-theme="dark"] .card-bp,       :root[data-theme="dark"] .rail-btn.rail-bp       { --c-hi: #176b31; --c-mid: #125527; --c-lo: #072f16; }
       .card h2 {
         margin: 0 0 14px;
         font-size: 21px;
@@ -307,10 +330,10 @@
         min-width: 84px;
         min-height: 104px;
         padding: 12px 6px;
-        background: linear-gradient(180deg, var(--dq-hi) 0%, var(--dq-mid) 55%, var(--dq-lo) 100%);
+        background: linear-gradient(180deg, var(--c-hi, var(--dq-hi)) 0%, var(--c-mid, var(--dq-mid)) 55%, var(--c-lo, var(--dq-lo)) 100%);
         border: 3px solid #ffffff;
         border-radius: 10px;
-        box-shadow: inset 0 0 0 2px var(--dq-lo), inset 0 0 0 4px #ffffff, 0 4px 0 rgba(2, 6, 30, .45);
+        box-shadow: inset 0 0 0 2px var(--c-lo, var(--dq-lo)), inset 0 0 0 4px #ffffff, 0 4px 0 rgba(2, 6, 30, .45);
         color: var(--ink);
         font-family: inherit;
         cursor: pointer;
@@ -341,7 +364,8 @@
           position: sticky;
           top: 14px;
         }
-        .rail-btn { flex: none; width: 112px; min-height: 104px; }
+        .rail-btn { flex: none; width: 112px; min-height: 92px; }
+        .rail-btn .ric { font-size: 32px; }
         .grid { flex: 1 1 auto; min-width: 0; }
       }
       @media (min-width: 1600px) {
@@ -371,6 +395,10 @@
       .grid.focused .quake-sub { font-size: 23px; }
       .grid.focused .bp-text { font-size: 30px; }
       .grid.focused .bp-text small { font-size: 22px; }
+      .grid.focused .entry input { font-size: 26px; min-height: 60px; }
+      .grid.focused .entry label { font-size: 18px; }
+      .grid.focused .add-btn { font-size: 24px; }
+      .grid.focused .list-empty { font-size: 24px; }
 
       /* ---------- Clock ---------- */
       .clock-time {
@@ -453,11 +481,75 @@
         display: inline-block; background: linear-gradient(180deg, #ffe873 0%, var(--gold) 55%, #e6a817 100%); color: #231a02;
         border: 2px solid #ffffff; border-radius: 8px; font-weight: 800; padding: 2px 12px; font-size: 22px; margin-left: 8px;
       }
-      .card-bp { background: linear-gradient(180deg, #4a2a8f 0%, #33197a 55%, #1d0f52 100%); box-shadow: inset 0 0 0 3px #1d0f52, inset 0 0 0 6px #ffffff, var(--shadow); }
       .bp-text { font-size: 24px; font-weight: 600; }
       .bp-text small { display: block; font-size: 19px; color: var(--ink-soft); font-weight: 500; margin-top: 6px; }
       .feed-state { font-size: 19px; color: var(--ink-soft); padding: 8px 0; }
       .feed-state.err { color: var(--warn); font-weight: 700; }
+
+      /* ---------- Coverage & Edit Work: editable lists ---------- */
+      .entry-list { display: flex; flex-direction: column; gap: 12px; }
+      .entry {
+        background: rgba(3, 8, 38, .45);
+        border: 2px solid #ffffff;
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .entry .efield { margin-bottom: 10px; }
+      .entry label {
+        display: block;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 4px;
+      }
+      .entry input {
+        width: 100%;
+        font-size: 21px;
+        font-family: inherit;
+        color: var(--ink);
+        background: rgba(3, 8, 38, .55);
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        padding: 10px 12px;
+        min-height: 52px;
+      }
+      .entry input::placeholder { color: rgba(255, 255, 255, .55); }
+      .remove-btn {
+        margin-top: 2px;
+        background: rgba(3, 8, 38, .45);
+        color: #ffffff;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        font-size: 17px;
+        font-weight: 800;
+        font-family: inherit;
+        padding: 8px 16px;
+        cursor: pointer;
+        min-height: 48px;
+      }
+      .remove-btn:active { transform: translateY(2px); }
+      .add-btn {
+        margin-top: 14px;
+        align-self: flex-start;
+        background: linear-gradient(180deg, #ffe873 0%, var(--gold) 55%, #e6a817 100%);
+        color: #231a02;
+        border: 3px solid #ffffff;
+        border-radius: 10px;
+        font-size: 20px;
+        font-weight: 800;
+        font-family: inherit;
+        padding: 12px 22px;
+        cursor: pointer;
+        min-height: 56px;
+        box-shadow: 0 4px 0 rgba(2, 6, 30, .45);
+      }
+      .add-btn:active { transform: translateY(2px); }
+      .list-empty { font-size: 20px; color: var(--ink-soft); padding: 6px 0 2px; line-height: 1.45; }
+      @media (prefers-reduced-motion: reduce) {
+        .remove-btn:active, .add-btn:active { transform: none; }
+      }
       footer.foot { margin-top: 18px; font-size: 16px; color: var(--onbg-soft); text-align: center; }
       .spin { display: inline-block; animation: sp 1s linear infinite; }
       @keyframes sp { to { transform: rotate(360deg); } }
@@ -509,6 +601,8 @@
         .shindo { font-size: 20px; }
         .bp-text { font-size: 22px; }
         .bp-text small { font-size: 17px; }
+        .entry input { font-size: 20px; }
+        .list-empty { font-size: 19px; }
         .grid.focused .card { min-height: 58vh; padding: 26px 22px; }
         .grid.focused .clock-time { font-size: 84px; }
         .toggles { grid-template-columns: 1fr; }
@@ -556,6 +650,9 @@
         .shindo { font-size: 25px; }
         .bp-text { font-size: 26px; }
         .bp-text small { font-size: 21px; }
+        .entry input { font-size: 23px; }
+        .entry label { font-size: 17px; }
+        .list-empty { font-size: 22px; }
         .feed-state { font-size: 21px; }
         footer.foot { font-size: 18px; }
       }
@@ -698,6 +795,20 @@
           <ul class="timeline" id="timeline"></ul>
         </section>
 
+        <!-- COVERAGE -->
+        <section class="card card-coverage" data-panel="coverage" aria-label="Coverage — events to photograph">
+          <h2>📸 Coverage</h2>
+          <div class="entry-list" id="coverageList"></div>
+          <button class="add-btn" id="coverageAdd" type="button">＋ Add coverage</button>
+        </section>
+
+        <!-- EDIT WORK -->
+        <section class="card card-editwork" data-panel="editwork" aria-label="Edit work — the editing queue">
+          <h2>🎬 Edit Work</h2>
+          <div class="entry-list" id="editworkList"></div>
+          <button class="add-btn" id="editworkAdd" type="button">＋ Add job</button>
+        </section>
+
         <!-- WEATHER -->
         <section class="card card-weather" data-panel="weather" aria-label="Weather">
           <h2>🌦️ Weather</h2>
@@ -772,6 +883,8 @@
           { id: "weather", label: "🌦️ Weather" },
           { id: "news",    label: "📰 News" },
           { id: "work",    label: "🏭 Work schedule" },
+          { id: "coverage", label: "📸 Coverage" },
+          { id: "editwork", label: "🎬 Edit work" },
           { id: "quake",   label: "🌏 Earthquake glance" },
           { id: "bp",      label: "❤️ Health reminder" }
         ];
@@ -783,7 +896,7 @@
           start: "08:15",
           end: "17:00",
           notes: "🚲 Bike to the station — about 5 minutes\n🚃 Train to Kita-Fuchū station\n🚶 10-minute quiet walk through the Toshiba compound",
-          panels: { clock: true, weather: true, news: true, work: true, quake: true, bp: true },
+          panels: { clock: true, weather: true, news: true, work: true, coverage: true, editwork: true, quake: true, bp: true },
           theme: "auto"
         };
         function loadSettings() {
@@ -1082,13 +1195,15 @@
 
         /* ============ SECTION RAIL ============ */
         var RAIL = [
-          { id: "all",     icon: "🏠",  label: "Board",   labelJa: "ボード" },
-          { id: "clock",   icon: "🕐",  label: "Time",    labelJa: "時刻" },
-          { id: "work",    icon: "🏭",  label: "Work",    labelJa: "仕事" },
-          { id: "weather", icon: "🌦️", label: "Weather", labelJa: "天気" },
-          { id: "news",    icon: "📰",  label: "News",    labelJa: "ニュース" },
-          { id: "quake",   icon: "🌏",  label: "Quake",   labelJa: "地震" },
-          { id: "bp",      icon: "❤️",  label: "Health",  labelJa: "健康" }
+          { id: "all",     icon: "🏠",  label: "Board",    labelJa: "ボード" },
+          { id: "clock",   icon: "🕐",  label: "Time",     labelJa: "時刻" },
+          { id: "work",    icon: "🏭",  label: "Work",     labelJa: "仕事" },
+          { id: "coverage", icon: "📸", label: "Coverage", labelJa: "撮影予定" },
+          { id: "editwork", icon: "🎬", label: "Edit Work", labelJa: "編集作業" },
+          { id: "weather", icon: "🌦️", label: "Weather",  labelJa: "天気" },
+          { id: "news",    icon: "📰",  label: "News",     labelJa: "ニュース" },
+          { id: "quake",   icon: "🌏",  label: "Quake",    labelJa: "地震" },
+          { id: "bp",      icon: "❤️",  label: "Health",   labelJa: "健康" }
         ];
         var railEl = document.getElementById("rail");
         var boardGrid = document.getElementById("boardGrid");
@@ -1100,7 +1215,7 @@
             (function (item) {
               var b = document.createElement("button");
               b.type = "button";
-              b.className = "rail-btn";
+              b.className = "rail-btn" + (item.id !== "all" ? " rail-" + item.id : "");
               b.setAttribute("data-rail", item.id);
               b.setAttribute("aria-pressed", item.id === "all" ? "true" : "false");
               b.setAttribute("aria-label", item.id === "all" ? "Show the whole board" : "Show only: " + item.label);
@@ -1251,6 +1366,108 @@
           });
         }
         refreshBtn.addEventListener("click", loadAll);
+
+        /* ============ COVERAGE & EDIT WORK (editable, saved on this device) ============ */
+        function loadList(key) {
+          try {
+            var raw = localStorage.getItem(key);
+            if (raw) {
+              var v = JSON.parse(raw);
+              if (Object.prototype.toString.call(v) === "[object Array]") return v;
+            }
+          } catch (e) { /* storage unavailable — start empty */ }
+          return [];
+        }
+        function saveList(key, list) {
+          try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* private mode etc. */ }
+        }
+        function makeList(cfg) {
+          var list = loadList(cfg.key);
+          var box = document.getElementById(cfg.listId);
+          function persist() { saveList(cfg.key, list); }
+          function render(focusNew) {
+            box.innerHTML = "";
+            if (!list.length) {
+              var empty = document.createElement("div");
+              empty.className = "list-empty";
+              empty.textContent = cfg.emptyText;
+              box.appendChild(empty);
+              return;
+            }
+            for (var idx = 0; idx < list.length; idx++) {
+              (function (item, i) {
+                var wrap = document.createElement("div");
+                wrap.className = "entry";
+                for (var f = 0; f < cfg.fields.length; f++) {
+                  (function (field) {
+                    var fd = document.createElement("div");
+                    fd.className = "efield";
+                    var lab = document.createElement("label");
+                    lab.textContent = field.label;
+                    var inp = document.createElement("input");
+                    inp.type = "text";
+                    inp.value = item[field.name] || "";
+                    inp.placeholder = field.placeholder;
+                    inp.setAttribute("aria-label", field.label);
+                    inp.addEventListener("input", function () {
+                      item[field.name] = inp.value;
+                      persist();
+                    });
+                    fd.appendChild(lab);
+                    fd.appendChild(inp);
+                    wrap.appendChild(fd);
+                  })(cfg.fields[f]);
+                }
+                var rm = document.createElement("button");
+                rm.type = "button";
+                rm.className = "remove-btn";
+                rm.textContent = cfg.removeText;
+                rm.addEventListener("click", function () {
+                  list.splice(i, 1);
+                  persist();
+                  render(false);
+                });
+                wrap.appendChild(rm);
+                box.appendChild(wrap);
+              })(list[idx], idx);
+            }
+            if (focusNew) {
+              var inputs = box.querySelectorAll(".entry input");
+              if (inputs.length) inputs[inputs.length - cfg.fields.length].focus();
+            }
+          }
+          document.getElementById(cfg.addId).addEventListener("click", function () {
+            var item = {};
+            for (var f = 0; f < cfg.fields.length; f++) item[cfg.fields[f].name] = "";
+            list.push(item);
+            persist();
+            render(true);
+          });
+          render(false);
+        }
+        makeList({
+          key: "sg-morning-board-coverage-v1",
+          listId: "coverageList",
+          addId: "coverageAdd",
+          emptyText: "Nothing on the shoot list yet — tap “＋ Add coverage” when a shoot comes in.",
+          removeText: "✕ Remove this coverage",
+          fields: [
+            { name: "title", label: "Title · イベント名", placeholder: "e.g. Philippine Festival Tokyo" },
+            { name: "time",  label: "Time · 時間",       placeholder: "e.g. Sat Nov 28 · 9:00 AM" },
+            { name: "place", label: "Location · 場所",   placeholder: "e.g. Yoyogi Park, Tokyo" }
+          ]
+        });
+        makeList({
+          key: "sg-morning-board-editwork-v1",
+          listId: "editworkList",
+          addId: "editworkAdd",
+          emptyText: "The editing desk is clear — tap “＋ Add job” when a film or photo set lands.",
+          removeText: "✕ Remove this job",
+          fields: [
+            { name: "job",    label: "Job · 仕事",          placeholder: "e.g. HABI FINAL" },
+            { name: "status", label: "Status / note · 状況", placeholder: "e.g. Editing now" }
+          ]
+        });
 
         /* ============ START ============ */
         applySettings();
