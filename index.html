@@ -560,6 +560,24 @@
         color: rgba(255, 255, 255, .78);
         margin-top: 2px;
       }
+      .keep-note {
+        margin-top: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.5;
+        color: #ffffff;
+        background: rgba(3, 8, 38, .45);
+        border: 2px solid var(--gold);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .keep-note .keep-ja {
+        display: block;
+        margin-top: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, .85);
+      }
       .list-empty { font-size: 20px; color: var(--ink-soft); padding: 6px 0 2px; line-height: 1.45; }
       @media (prefers-reduced-motion: reduce) {
         .remove-btn:active, .add-btn:active { transform: none; }
@@ -747,6 +765,7 @@
       <section class="custom-panel" id="customPanel" hidden aria-label="Customize your board">
         <h2>⚙️ Make this board yours</h2>
         <div class="sub">Your choices are saved on this device only, and the board remembers them next visit.</div>
+        <div class="keep-note">📌 Your entries are kept in <b>this browser</b>, on <b>this device</b>. Always open your board the same way — same door, same browser — and they will be here when you return.<span class="keep-ja" lang="ja">入力は この端末の このブラウザー に保存されます。いつも同じドア・同じブラウザーで開けば、戻ったときも残っています。</span></div>
         <div class="cgrid">
           <div class="cfield">
             <label class="flabel" for="fName">Your name (for the greeting)</label>
@@ -807,6 +826,7 @@
           <h2>🏭 Work Schedule</h2>
           <div class="shift-status" id="shiftStatus">—</div>
           <ul class="timeline" id="timeline"></ul>
+          <div class="keep-note">📌 Your work words are kept in <b>this browser</b>, on <b>this device</b> (set them in ⚙️ Customize). Always open your board the same way — same door, same browser — and they will be here when you return.<span class="keep-ja" lang="ja">仕事の入力は この端末の このブラウザー に保存されます。いつも同じドア・同じブラウザーで開けば、戻ったときも残っています。</span></div>
         </section>
 
         <!-- COVERAGE -->
@@ -815,6 +835,7 @@
           <div class="entry-list" id="coverageList"></div>
           <button class="add-btn" id="coverageAdd" type="button">＋ Add coverage</button>
           <div class="saved-note" id="coverageSaved" aria-live="polite"></div>
+          <div class="keep-note">📌 Your entries are kept in <b>this browser</b>, on <b>this device</b>. Always open your board the same way — same door, same browser — and they will be here when you return.<span class="keep-ja" lang="ja">入力は この端末の このブラウザー に保存されます。いつも同じドア・同じブラウザーで開けば、戻ったときも残っています。</span></div>
         </section>
 
         <!-- EDIT WORK -->
@@ -823,6 +844,7 @@
           <div class="entry-list" id="editworkList"></div>
           <button class="add-btn" id="editworkAdd" type="button">＋ Add job</button>
           <div class="saved-note" id="editworkSaved" aria-live="polite"></div>
+          <div class="keep-note">📌 Your entries are kept in <b>this browser</b>, on <b>this device</b>. Always open your board the same way — same door, same browser — and they will be here when you return.<span class="keep-ja" lang="ja">入力は この端末の このブラウザー に保存されます。いつも同じドア・同じブラウザーで開けば、戻ったときも残っています。</span></div>
         </section>
 
         <!-- WEATHER -->
