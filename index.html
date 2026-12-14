@@ -546,6 +546,20 @@
         box-shadow: 0 4px 0 rgba(2, 6, 30, .45);
       }
       .add-btn:active { transform: translateY(2px); }
+      .saved-note {
+        margin-top: 12px;
+        font-size: 18px;
+        font-weight: 800;
+        color: #ffffff;
+        min-height: 24px;
+      }
+      .saved-note .sub2 {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, .78);
+        margin-top: 2px;
+      }
       .list-empty { font-size: 20px; color: var(--ink-soft); padding: 6px 0 2px; line-height: 1.45; }
       @media (prefers-reduced-motion: reduce) {
         .remove-btn:active, .add-btn:active { transform: none; }
@@ -800,6 +814,7 @@
           <h2>📸 Coverage</h2>
           <div class="entry-list" id="coverageList"></div>
           <button class="add-btn" id="coverageAdd" type="button">＋ Add coverage</button>
+          <div class="saved-note" id="coverageSaved" aria-live="polite"></div>
         </section>
 
         <!-- EDIT WORK -->
@@ -807,6 +822,7 @@
           <h2>🎬 Edit Work</h2>
           <div class="entry-list" id="editworkList"></div>
           <button class="add-btn" id="editworkAdd" type="button">＋ Add job</button>
+          <div class="saved-note" id="editworkSaved" aria-live="polite"></div>
         </section>
 
         <!-- WEATHER -->
@@ -1337,9 +1353,13 @@
           for (var j = 0; j < radios.length; j++) if (radios[j].checked) S.theme = radios[j].value;
           saveSettings();
           applySettings();
-          closePanel();
+          var savedOk = false;
+          try { savedOk = localStorage.getItem(KEY) === JSON.stringify(S); } catch (e) { savedOk = false; }
+          var sb = document.getElementById("saveBtn");
+          sb.textContent = savedOk ? "✓ Saved on this device" : "⚠ Not saved — use a normal (not Private) tab";
           if (S.city === "gps" && S.gpsLat == null) useGPS(null);
           loadAll();
+          setTimeout(function () { closePanel(); sb.textContent = "✓ Save my board"; }, 1300);
         });
         document.getElementById("resetBtn").addEventListener("click", function () {
           S = JSON.parse(JSON.stringify(DEFAULTS));
@@ -1384,7 +1404,23 @@
         function makeList(cfg) {
           var list = loadList(cfg.key);
           var box = document.getElementById(cfg.listId);
-          function persist() { saveList(cfg.key, list); }
+          function showSaved(loaded) {
+            var note = document.getElementById(cfg.noteId);
+            if (!note) return;
+            var ok = false;
+            try { ok = localStorage.getItem(cfg.key) === JSON.stringify(list); } catch (e) { ok = false; }
+            if (!ok) {
+              note.innerHTML = "⚠ This browser is not keeping data — open this page in a normal Safari tab (not a Private tab) so your entries stay.";
+              return;
+            }
+            var when = "";
+            if (!loaded) {
+              var now = new Date();
+              when = " · " + ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
+            }
+            note.innerHTML = "✓ Saved on this device" + when + '<span class="sub2">Kept in this browser only — a Private tab forgets everything when it closes.</span>';
+          }
+          function persist() { saveList(cfg.key, list); showSaved(false); }
           function render(focusNew) {
             box.innerHTML = "";
             if (!list.length) {
@@ -1444,11 +1480,13 @@
             render(true);
           });
           render(false);
+          if (list.length) showSaved(true);
         }
         makeList({
           key: "sg-morning-board-coverage-v1",
           listId: "coverageList",
           addId: "coverageAdd",
+          noteId: "coverageSaved",
           emptyText: "Nothing on the shoot list yet — tap “＋ Add coverage” when a shoot comes in.",
           removeText: "✕ Remove this coverage",
           fields: [
@@ -1461,6 +1499,7 @@
           key: "sg-morning-board-editwork-v1",
           listId: "editworkList",
           addId: "editworkAdd",
+          noteId: "editworkSaved",
           emptyText: "The editing desk is clear — tap “＋ Add job” when a film or photo set lands.",
           removeText: "✕ Remove this job",
           fields: [
